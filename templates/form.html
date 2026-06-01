@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h4>{{ 'Editar' if project else 'Novo' }} Projeto</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label>Título da Demanda</label>
+                <input type="text" name="title" class="form-control" value="{{ project.title if project else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Cliente</label>
+                <input type="text" name="client" class="form-control" value="{{ project.client if project else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Valor Previsto (R$)</label>
+                <input type="number" step="0.01" name="value" class="form-control" value="{{ project.value if project else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Status</label>
+                <select name="status" class="form-select">
+                    <option value="Pendente" {% if project and project.status == 'Pendente' %}selected{% endif %}>Pendente</option>
+                    <option value="Concluído" {% if project and project.status == 'Concluído' %}selected{% endif %}>Concluído</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Salvar</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
